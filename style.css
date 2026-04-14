@@ -3,3 +3,50 @@
     padding: 0;
     /* outline: 1px solid red; */
 }
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+}
+
+h1::before {
+    content: "-----------";
+    color: red;
+    background-color: green;
+    font-size: 64px;
+}
+
+li::after {
+    content: "*";
+    color: blue;
+    background-color: yellow;
+    font-size: 32px;
+}
+
+ul>:nth-child(odd) {
+    background-color: magenta;
+}
+
+ul>:first-child {
+    background-color: cyan;
+}
+
+ul>:last-child {
+    background-color: orange;
+}
+
+button {
+    transition: ease .35s;
+    border: none;
+    padding: 8px
+}
+
+button:hover {
+    transform: scale(2);
+}
+
+:not(button) {
+    background-color: lightgreen;
+}
