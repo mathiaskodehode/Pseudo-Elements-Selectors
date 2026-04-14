@@ -1,29 +1,14 @@
 export const main = document.querySelector("main") ?? CreateElement("main");
 
-export function CreateElement(tag, options = {}) {
+export function CreateElement(tag, parent = null, options = {}) {
     const element = document.createElement(tag);
-    if (options.parent instanceof HTMLElement) {
-        options.parent.appendChild(element);
+    if (parent instanceof HTMLElement) {
+        parent.appendChild(element);
     } else {
         document.body.appendChild(element);
     }
-    if (typeof options.class === "string") {
-        element.classList.add(options.class);
-    }
-    if (typeof options.id === "string") {
-        element.id = options.id;
-    }
-    if (typeof options.innerText === "string") {
-        element.innerText = options.innerText;
-    }
-    if (typeof options.innerHTML === "string") {
-        element.innerHTML = options.innerHTML;
-    }
-    if (typeof options.src === "string") {
-        element.src = options.src;
-    }
-    if (typeof options.alt === "string") {
-        element.alt = options.alt;
-    }
+    Object.entries(options).forEach(kvp => {
+        element[kvp[0]] = kvp[1];
+    });
     return element;
 }
