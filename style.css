@@ -4,7 +4,8 @@
     /* outline: 1px solid red; */
 }
 
-main {
+main,
+section {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -12,27 +13,34 @@ main {
 }
 
 h1::before {
+    /*  Oppgave 1.1: Legg til en dekorativ linje før overskriften ved å bruke ::before. */
     content: "-----------";
+    /*  Oppgave 1.3: Gi ::before og ::after forskjellige farger og størrelser. */
     color: red;
     background-color: green;
     font-size: 64px;
 }
 
 li::after {
+    /*  Oppgave 1.2: Legg til en stjerne etter hvert listeelement ved å bruke ::after. */
     content: "*";
+    /*  Oppgave 1.3: Gi ::before og ::after forskjellige farger og størrelser. */
     color: blue;
     background-color: yellow;
     font-size: 32px;
 }
 
+/*  Oppgave 2.1: Endre bakgrunnsfargen på alle ulike listeelementer ved å bruke :nth-child(odd). */
 ul>:nth-child(odd) {
     background-color: magenta;
 }
 
+/*  Oppgave 2.3: Gi det første og siste elementet i listen en annen tekstfarge ved å bruke :first-child og :last-child. */
 ul>:first-child {
     background-color: cyan;
 }
 
+/*  Oppgave 2.3: Gi det første og siste elementet i listen en annen tekstfarge ved å bruke :first-child og :last-child. */
 ul>:last-child {
     background-color: orange;
 }
@@ -40,13 +48,48 @@ ul>:last-child {
 button {
     transition: ease .35s;
     border: none;
-    padding: 8px
+    padding: 8px;
+    margin: 16px;
 }
 
+/*  Oppgave 2.2: Legg til en overgangseffekt på knappen når brukeren holder musen over den (bruk :hover). */
 button:hover {
     transform: scale(2);
 }
 
-:not(button) {
+/*  Oppgave 2.4: Bruk :not() til å ekskludere et element fra styling. */
+:not(button, input) {
     background-color: lightgreen;
+}
+
+/* Bruk :nth-of-type for å style én spesifikk underseksjon. */
+section div:nth-of-type(3) {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+input {
+    width: 10%;
+}
+
+/* Bruk :focus til å gi en spesialeffekt på et tekstfelt når det er i fokus. */
+input:focus {
+    width: 35%;
+    border: blue;
+    background-color: lightblue;
+}
+
+/* En dekorativ ::before og ::after som lager en "boks" rundt teksten. */
+section>:last-child p::before,
+section>:last-child p::after {
+    content: "";
+    border: 4px solid blue;
 }
