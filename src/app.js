@@ -42,5 +42,5 @@ export function Init() {
 }
 
 function buttonAction(button) {
-    button.style.backgroundColor = `hsl(${Math.floor(Math.random() * 255) + 1},100%,50%)`;
+    button.style.backgroundColor = `hsl(${Math.floor(Math.random() * 255)},100%,50%)`;
 }
